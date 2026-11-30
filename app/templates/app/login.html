@@ -1,0 +1,17 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">WebLab / Аккаунт</span>
+    <h1>Авторизация</h1>
+    <p class="lead">Введите логин и пароль для входа на сайт.</p>
+</section>
+<section class="card auth-card">
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="button primary">Войти</button>
+    </form>
+    <p class="auth-note">Нет аккаунта? <a href="{% url 'registration' %}">Регистрация</a></p>
+</section>
+{% endblock %}

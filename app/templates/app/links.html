@@ -1,0 +1,34 @@
+{% extends 'app/layout.html' %}
+{% load static %}
+{% block content %}
+<!-- САМОСТОЯТЕЛЬНАЯ РАБОТА: отдельная страница с тремя внешними сайтами и логотипами. -->
+<section class="page-heading">
+    <span class="eyebrow">Самостоятельное задание</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ message }}</p>
+</section>
+<section class="resource-list" aria-label="Подборка ресурсов по теме сайта">
+    <article class="resource-card">
+        <a class="resource-logo" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт Python.org">
+            <img src="{% static 'app/content/python-mark.png' %}" alt="Логотип ресурса Python" width="92" height="92">
+        </a>
+        <div><span class="resource-type">Язык программирования</span><h2><a href="https://www.python.org/" target="_blank" rel="noopener noreferrer">Python.org</a></h2><p>Официальный сайт Python: документация, описание языка и ссылки на загрузку интерпретатора.</p></div>
+        <a class="external" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" aria-label="Перейти на Python.org">↗</a>
+    </article>
+    <article class="resource-card">
+        <a class="resource-logo" href="https://docs.djangoproject.com/en/5.2/" target="_blank" rel="noopener noreferrer" aria-label="Открыть документацию Django">
+            <img src="{% static 'app/content/django-mark.png' %}" alt="Логотип ресурса Django" width="92" height="92">
+        </a>
+        <div><span class="resource-type">Фреймворк</span><h2><a href="https://docs.djangoproject.com/en/5.2/" target="_blank" rel="noopener noreferrer">Django Documentation</a></h2><p>Документация Django: маршрутизация, views, HTML-шаблоны, загрузка статических файлов и запуск сервера.</p></div>
+        <a class="external" href="https://docs.djangoproject.com/en/5.2/" target="_blank" rel="noopener noreferrer" aria-label="Перейти к документации Django">↗</a>
+    </article>
+    <article class="resource-card">
+        <a class="resource-logo" href="https://developer.mozilla.org/ru/docs/Web" target="_blank" rel="noopener noreferrer" aria-label="Открыть сайт MDN">
+            <img src="{% static 'app/content/mdn-mark.png' %}" alt="Логотип ресурса MDN" width="92" height="92">
+        </a>
+        <div><span class="resource-type">Веб-технологии</span><h2><a href="https://developer.mozilla.org/ru/docs/Web" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></h2><p>Справочные материалы по HTML, CSS, JavaScript и современной веб-разработке.</p></div>
+        <a class="external" href="https://developer.mozilla.org/ru/docs/Web" target="_blank" rel="noopener noreferrer" aria-label="Перейти на MDN">↗</a>
+    </article>
+</section>
+<div class="bottom-action"><a class="button secondary" href="{% url 'home' %}">← Вернуться на главную</a></div>
+{% endblock %}

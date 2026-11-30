@@ -1,0 +1,71 @@
+{% extends 'app/layout.html' %}
+
+{% block content %}
+<div class="page-heading">
+    <span class="eyebrow">WebLab / Обратная связь</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">Оцените материалы и удобство нашего учебного сайта.</p>
+</div>
+
+{% if form != None %}
+<section class="card feedback-card">
+    <h2>Оставить отзыв</h2>
+    <p class="form-hint">Все поля, кроме электронной почты и флажков, обязательны.</p>
+    <!-- ЛР №5: POST и защита от поддельных запросов. -->
+    <form method="post" action="{% url 'pool' %}" id="feedback-form">
+        {% csrf_token %}
+        <!-- Django автоматически формирует HTML-разметку полей. -->
+        {{ form.as_p }}
+        <button type="submit" id="submit-feedback" class="button primary">Отправить отзыв</button>
+    </form>
+</section>
+{% else %}
+<section class="card feedback-card" id="feedback-result">
+    <span class="eyebrow">Отзыв принят</span>
+    <h2>Спасибо за ваш отзыв, {{ data.name }}!</h2>
+    <p>Полученные и проверенные данные:</p>
+    <dl class="feedback-summary">
+        <dt>Имя</dt><dd>{{ data.name }}</dd>
+        <dt>Электронная почта</dt><dd>{{ data.email }}</dd>
+        <dt>Удобство сайта</dt><dd>{{ data.rating }}</dd>
+        <dt>Интересующий раздел</dt><dd>{{ data.topic }}</dd>
+        <dt>Полезность материалов</dt><dd>{{ data.usefulness }} из 10</dd>
+        <dt>Рекомендовали бы сайт</dt><dd>{{ data.recommend }}</dd>
+        <dt>Больше материалов</dt><dd>{{ data.notice }}</dd>
+        <dt>Отзыв и пожелания</dt><dd class="feedback-message">{{ data.message }}</dd>
+    </dl>
+    <a class="button primary" href="{% url 'pool' %}">Оставить ещё отзыв</a>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<!-- САМОСТОЯТЕЛЬНАЯ РАБОТА: динамические эффекты через jQuery. -->
+<script>
+$(document).ready(function () {
+    var button = $('#submit-feedback');
+    var originalColor = button.css('color');
+
+    function buttonOver() {
+        $(this).css('color', '#ffdf66');
+    }
+    function buttonOut() {
+        $(this).css('color', originalColor);
+    }
+    button.on('mouseover', buttonOver);
+    button.on('mouseout', buttonOut);
+
+    // Django присваивает полям идентификаторы id_имя_поля.
+    var fields = $('#id_name, #id_email, #id_usefulness, #id_topic, #id_message');
+    function fieldFocus() {
+        $(this).data('originalBackground', $(this).css('background-color'));
+        $(this).css('background-color', '#fff4bf');
+    }
+    function fieldBlur() {
+        $(this).css('background-color', $(this).data('originalBackground'));
+    }
+    fields.on('focus', fieldFocus);
+    fields.on('blur', fieldBlur);
+});
+</script>
+{% endblock %}

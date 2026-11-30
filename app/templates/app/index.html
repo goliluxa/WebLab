@@ -1,0 +1,48 @@
+{% extends 'app/layout.html' %}
+{% load static %}
+{% block content %}
+<section class="hero">
+    <div class="hero-copy">
+        <span class="eyebrow">Учебный онлайн-журнал · Django</span>
+        <h1>Веб-разработка: от HTML до Django</h1>
+        <p class="lead">{{ message }}</p>
+        <p>WebLab — учебный сайт, созданный в WebStorm. Все страницы используют единую мастер-страницу <code>layout.html</code>, поэтому у них общие меню, стили и логотип.</p>
+        <div class="buttons">
+            <a class="button primary" href="{% url 'about' %}">Узнать о проекте</a>
+            <a class="button secondary" href="{% url 'links' %}">Полезные ресурсы</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <img src="{% static 'app/content/html-illustration.jpg' %}" alt="Иллюстрация веб-разработки: ноутбук и HTML" width="836" height="941">
+    </div>
+</section>
+<!-- ЛР №8: самостоятельная работа — карусель из трёх локальных изображений. -->
+<section class="section carousel-section" aria-labelledby="carousel-title">
+    <div class="section-heading"><span class="eyebrow">Избранное</span><h2 id="carousel-title">Изучайте веб-разработку</h2></div>
+    <div id="myCarousel" class="carousel" aria-roledescription="карусель" aria-label="Темы онлайн-журнала" data-interval="4000">
+        <div class="carousel-inner">
+            <div class="carousel-slide active"><img src="{% static 'app/content/banner1.svg' %}" alt="HTML — структура веб-страницы"><div class="carousel-caption">Структура веб-страниц · <a href="{% url 'blog' %}">Читать далее</a></div></div>
+            <div class="carousel-slide" hidden><img src="{% static 'app/content/banner2.svg' %}" alt="CSS — оформление сайта"><div class="carousel-caption">Стили и компоновка · <a href="{% url 'blog' %}">Читать далее</a></div></div>
+            <div class="carousel-slide" hidden><img src="{% static 'app/content/banner3.svg' %}" alt="Django — серверная разработка"><div class="carousel-caption">Python и Django · <a href="{% url 'blog' %}">Читать далее</a></div></div>
+        </div>
+        <div class="carousel-controls">
+            <button type="button" class="carousel-prev" aria-label="Предыдущий слайд">‹</button>
+            <div class="carousel-indicators"><button type="button" data-slide-to="0" aria-label="Слайд 1" aria-current="true"></button><button type="button" data-slide-to="1" aria-label="Слайд 2"></button><button type="button" data-slide-to="2" aria-label="Слайд 3"></button></div>
+            <button type="button" class="carousel-next" aria-label="Следующий слайд">›</button>
+            <button type="button" class="carousel-toggle" aria-label="Приостановить карусель">Пауза</button>
+        </div>
+    </div>
+</section>
+<section class="section" aria-labelledby="tech-title">
+    <div class="section-heading"><span class="eyebrow">Технологии</span><h2 id="tech-title">Из чего состоит проект</h2></div>
+    <div class="cards three">
+        <article class="card"><span class="card-number">01</span><h3>Python</h3><p>Язык, на котором работают представления Django и логика приложения.</p></article>
+        <article class="card"><span class="card-number">02</span><h3>Django</h3><p>Фреймворк для маршрутизации, шаблонов и запуска локального веб-сервера.</p></article>
+        <article class="card"><span class="card-number">03</span><h3>HTML + CSS</h3><p>Разметка и визуальное оформление всех страниц через общий файл стилей.</p></article>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'app/scripts/carousel.js' %}"></script>
+{% endblock %}

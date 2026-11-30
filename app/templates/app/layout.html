@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="WebLab: учебный сайт на Python и Django">
+    <title>{% block title %}{{ title }} — WebLab{% endblock %}</title>
+    <!-- Подключение файла стилей из папки app/static/app/content. -->
+    <link rel="stylesheet" href="{% static 'app/content/site.css' %}?v=lr9-purple-1">
+    <link rel="icon" type="image/png" href="{% static 'app/content/logo.png' %}">
+    <!-- ЛР №5: локальная библиотека jQuery, доступная дочерним шаблонам. -->
+    <script src="{% static 'app/scripts/jquery-3.7.1.min.js' %}"></script>
+</head>
+<body>
+    <!-- Общая для ВСЕХ страниц шапка: макет мастер-страницы. -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <!-- ТРЕБОВАНИЕ: графический логотип; по нажатию — главная. -->
+            <a class="brand" href="{% url 'home' %}" aria-label="WebLab — на главную">
+                <img src="{% static 'app/content/logo.png' %}" alt="Логотип WebLab" width="44" height="44">
+                <span>WebLab</span>
+            </a>
+            <nav class="navigation" aria-label="Основное меню">
+                <a href="{% url 'home' %}">Главная</a>
+                <a href="{% url 'about' %}">О сайте</a>
+                <a href="{% url 'contact' %}">Контакты</a>
+                <a href="{% url 'links' %}">Полезные ресурсы</a>
+                <a href="{% url 'pool' %}">Обратная связь</a>
+                <a href="{% url 'blog' %}">Блог</a>
+                <a href="{% url 'videopost' %}">Видео</a>
+                {% if user.is_superuser %}
+                    <a href="{% url 'newpost' %}">Добавить статью</a>
+                {% endif %}
+                <!-- ЛР №6: регистрация только для гостя. -->
+                {% if not user.is_authenticated %}
+                    <a href="{% url 'registration' %}">Регистрация</a>
+                {% endif %}
+                {% include 'app/loginpartial.html' %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content" id="content">
+        <!-- ГЛАВНОЕ МЕСТО ВСТАВКИ: заменяется содержимым дочернего шаблона. -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Ещё один способ переиспользования: включение общего подшаблона. -->
+    {% include 'app/_footer.html' %}
+    {% block scripts %}{% endblock %}
+</body>
+</html>

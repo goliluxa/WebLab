@@ -1,0 +1,20 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">WebLab / Онлайн-журнал</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">Практические материалы о HTML, CSS, Python и Django.</p>
+</section>
+<div class="blog-feed">
+    {% for post in posts %}
+    <article class="card blog-card">
+        <p class="blog-meta">{{ post.posted|date:"d.m.Y H:i" }} · {% if post.author %}{{ post.author.username }}{% else %}Автор не указан{% endif %}</p>
+        <h2><a href="{% url 'blogpost' parametr=post.id %}">{{ post.title }}</a></h2>
+        <p>{{ post.description }}</p>
+        <a class="button primary" href="{% url 'blogpost' parametr=post.id %}">Читать далее</a>
+    </article>
+    {% empty %}
+    <p class="card">Статей пока нет. Добавьте их в административном разделе.</p>
+    {% endfor %}
+</div>
+{% endblock %}

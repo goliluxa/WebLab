@@ -1,0 +1,11 @@
+{% if user.is_authenticated %}
+    <span class="account-name">Привет, {{ user.username }}!</span>
+    {% if user.is_staff %}<a href="{% url 'admin:index' %}">Администрирование</a>{% endif %}
+    <!-- Django 5: выход только POST, с защитой CSRF. -->
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-button">Выйти</button>
+    </form>
+{% else %}
+    <a href="{% url 'login' %}">Вход</a>
+{% endif %}

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.idea/
+.DS_Store
+
+# ЛР №9: приватные данные и генерируемые файлы.
+.env
+.env.*
+*.sqlite3
+*.sqlite3-*
+*.sqlite3.*
+staticfiles/
+media/posts/
+*.zip

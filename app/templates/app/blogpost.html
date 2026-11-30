@@ -1,0 +1,39 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">WebLab / Статья блога</span>
+    <h1>{{ post_1.title }}</h1>
+    <p class="blog-meta">{{ post_1.posted|date:"d.m.Y H:i" }} · {% if post_1.author %}{{ post_1.author.username }}{% else %}Автор не указан{% endif %}</p>
+</section>
+<article class="card blog-card full-post">
+    {% if post_1.image %}
+        <img class="post-image" src="{{ post_1.image.url }}" alt="Иллюстрация к статье {{ post_1.title }}">
+    {% endif %}
+    <p class="lead">{{ post_1.description }}</p>
+    <div>{{ post_1.content|linebreaks }}</div>
+</article>
+<p class="bottom-action"><a class="button secondary" href="{% url 'blog' %}">← Назад</a></p>
+<section class="comment-section" aria-labelledby="comments-title">
+    <h2 id="comments-title">Комментарии ({{ comments|length }})</h2>
+    {% if user.is_authenticated %}
+        <form method="post" class="card comment-form" id="comment-form">
+            {% csrf_token %}
+            <h3>Добавить комментарий</h3>
+            {{ form.as_p }}
+            <button type="submit" class="button primary">Отправить комментарий</button>
+        </form>
+    {% else %}
+        <p class="card">Для добавления комментария, пожалуйста, <a href="{% url 'login' %}?next={{ request.path|urlencode }}">авторизуйтесь</a>.</p>
+    {% endif %}
+    <div class="comment-list">
+        {% for comment in comments %}
+        <article class="card comment-item">
+            <header><h3>{{ comment.author.username }}</h3><time datetime="{{ comment.date|date:'c' }}">{{ comment.date|date:'d.m.Y H:i' }}</time></header>
+            <div>{{ comment.text|linebreaks }}</div>
+        </article>
+        {% empty %}
+        <p class="blog-meta">Комментариев пока нет.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

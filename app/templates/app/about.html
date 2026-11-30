@@ -1,0 +1,21 @@
+{% extends 'app/layout.html' %}
+{% load static %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">О проекте</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ message }}</p>
+</section>
+<section class="story">
+    <div>
+        <h2>Зачем создан WebLab?</h2>
+        <p>Этот сайт показывает, как обычная HTML-страница превращается в динамически формируемое представление Django. Содержимое размещается в шаблонах, а общая шапка и подвал находятся в <code>layout.html</code>.</p>
+        <p>Все дочерние страницы используют <code>{% verbatim %}{% extends 'app/layout.html' %}{% endverbatim %}</code> и заполняют блок <code>{% verbatim %}{% block content %}{% endverbatim %}</code>. Это позволяет изменять меню сразу на всём сайте, не копируя разметку в каждый HTML-файл.</p>
+        <p>Оформление вынесено в <code>site.css</code>, а изображения и логотип располагаются в папке <code>app/static/app/content</code>. Русский язык интерфейса задан в <code>settings.py</code>.</p>
+    </div>
+    <figure class="story-art">
+        <img src="{% static 'app/content/css-illustration.jpg' %}" alt="Графическая иллюстрация CSS и дизайна интерфейса" width="836" height="941">
+        <figcaption>Содержимое страницы отделено от её оформления.</figcaption>
+    </figure>
+</section>
+{% endblock %}

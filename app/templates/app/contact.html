@@ -1,0 +1,12 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">Обратная связь</span>
+    <h1>{{ title }}</h1>
+    <p class="lead">{{ message }}</p>
+</section>
+<div class="contact-grid">
+    <section class="card info-card"><span class="card-number">Автор</span><h2>Голубев Илья Евгеньевич</h2><p>Студент группы ИВТ-41-24.</p><p>Учебный проект по дисциплине «Основы приложений Web 2.0».</p></section>
+    <section class="card info-card"><span class="card-number">Среда разработки</span><h2>WebStorm на macOS</h2><p>Проект создан с использованием Python и Django. Локальный сервер запускается через <code>python3 manage.py runserver</code>.</p><p>Страница демонстрирует русскоязычное содержимое.</p></section>
+</div>
+{% endblock %}

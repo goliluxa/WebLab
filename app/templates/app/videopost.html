@@ -1,0 +1,26 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">WebLab / Видеоуроки</span>
+    <h1>Видео</h1>
+    <p class="lead">Два коротких учебных ролика о веб-разработке.</p>
+</section>
+<div class="video-grid">
+    <article class="card video-card">
+        <video controls preload="metadata" playsinline width="960" height="540" poster="{{ MEDIA_URL }}videos/html-poster.jpg">
+            <source src="{{ MEDIA_URL }}videos/html.mp4" type="video/mp4">
+            <a href="{{ MEDIA_URL }}videos/html.mp4">Скачать видео</a>
+        </video>
+        <h2>HTML: от разметки к странице</h2>
+        <p>Теги, структура документа и результат в браузере.</p>
+    </article>
+    <article class="card video-card">
+        <video controls preload="metadata" playsinline width="960" height="540" poster="{{ MEDIA_URL }}videos/django-poster.jpg">
+            <source src="{{ MEDIA_URL }}videos/django.mp4" type="video/mp4">
+            <a href="{{ MEDIA_URL }}videos/django.mp4">Скачать видео</a>
+        </video>
+        <h2>Django: путь HTTP-запроса</h2>
+        <p>Маршрут, представление, шаблон и ответ браузеру.</p>
+    </article>
+</div>
+{% endblock %}

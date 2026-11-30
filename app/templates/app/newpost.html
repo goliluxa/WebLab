@@ -1,0 +1,17 @@
+{% extends 'app/layout.html' %}
+{% block content %}
+<section class="page-heading">
+    <span class="eyebrow">WebLab / Редакция</span>
+    <h1>Добавление статьи</h1>
+    <p class="lead">Создайте публикацию с иллюстрацией. Доступно только администратору.</p>
+</section>
+<section class="card publish-card">
+    <form method="post" enctype="multipart/form-data" class="auth-form" id="publish-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <p class="media-note">JPG, PNG или WebP, до 5 МБ. Изображение необязательно.</p>
+        <button type="submit" class="button primary">Опубликовать статью</button>
+        <a class="button secondary" href="{% url 'blog' %}">Отмена</a>
+    </form>
+</section>
+{% endblock %}
