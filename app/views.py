@@ -1,5 +1,6 @@
 """Представления (views) выводят страницы и задают русские заголовки."""
 from django.shortcuts import render, redirect
+from django.http import HttpResponseForbidden
 from django.contrib.auth.forms import UserCreationForm
 from django.utils import timezone
 from .forms import PoolForm
@@ -100,8 +101,9 @@ def blogpost(request, parametr):
     comments = Comment.objects.filter(post=post_1).select_related('author')
     if request.method == 'POST':
         # Серверная проверка прав: скрыть форму в HTML недостаточно.
-        if not request.user.is_authenticated:
-            return redirect_to_login(request.get_full_path())
+        # ЛР №8: добавлять комментарии может только администратор.
+        if not request.user.is_authenticated or not request.user.is_superuser:
+            return HttpResponseForbidden('Оставлять комментарии может только администратор.')
         form = CommentForm(request.POST)
         if form.is_valid():
             comment_f = form.save(commit=False)

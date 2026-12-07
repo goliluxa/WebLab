@@ -204,6 +204,7 @@ class OnlineJournalTests(TestCase):
         from django.contrib.auth.models import User
         from .models import Blog
         self.reader = User.objects.create_user(username='reader', password='WebLab-test-84!')
+        self.admin = User.objects.create_superuser(username='journal_admin', password='WebLab-test-84!')
         self.post = Blog.objects.create(title='Шаблоны', description='Кратко', content='Полная статья')
         self.other = Blog.objects.create(title='CSS', description='Описание', content='Стили')
         self.url = reverse('blogpost', kwargs={'parametr': self.post.pk})
@@ -217,26 +218,48 @@ class OnlineJournalTests(TestCase):
         from .models import Comment
         self.assertNotContains(self.client.get(self.url), 'id="comment-form"')
         response = self.client.post(self.url, {'text': 'Гостевой комментарий'})
-        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.status_code, 403)
         self.assertEqual(Comment.objects.count(), 0)
 
-    def test_authenticated_comment_and_order(self):
+    def test_regular_user_cannot_submit(self):
+        from .models import Comment
+        self.client.force_login(self.reader)
+        self.assertNotContains(self.client.get(self.url), 'id="comment-form"')
+        response = self.client.post(self.url, {'text': 'Комментарий пользователя'})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_staff_without_superuser_cannot_submit(self):
+        from .models import Comment
+        self.reader.is_staff = True
+        self.reader.save(update_fields=['is_staff'])
+        self.client.force_login(self.reader)
+        self.assertNotContains(self.client.get(self.url), 'id="comment-form"')
+        self.assertEqual(self.client.post(self.url, {'text': 'Комментарий сотрудника'}).status_code, 403)
+        self.assertEqual(Comment.objects.count(), 0)
+
+    def test_admin_comment_and_order(self):
         from .models import Comment
         from django.utils import timezone
         from datetime import timedelta
         Comment.objects.create(post=self.post, author=self.reader, text='Старый', date=timezone.now()-timedelta(days=1))
         Comment.objects.create(post=self.other, author=self.reader, text='Чужая статья')
-        self.client.force_login(self.reader)
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get(self.url), 'id="comment-form"')
         response = self.client.post(self.url, {'text': 'Новый', 'author': 999, 'post': self.other.pk})
         self.assertRedirects(response, self.url)
         response = self.client.get(self.url)
         self.assertEqual([x.text for x in response.context['comments']], ['Новый', 'Старый'])
-        self.assertEqual(Comment.objects.get(text='Новый').author, self.reader)
+        self.assertEqual(Comment.objects.get(text='Новый').author, self.admin)
         self.assertNotContains(response, 'Чужая статья')
+        self.client.logout()
+        self.assertContains(self.client.get(self.url), 'Новый')
+        self.client.force_login(self.reader)
+        self.assertContains(self.client.get(self.url), 'Новый')
 
     def test_invalid_comment(self):
         from .models import Comment
-        self.client.force_login(self.reader)
+        self.client.force_login(self.admin)
         response = self.client.post(self.url, {'text': '   '})
         self.assertEqual(response.status_code, 200)
         self.assertTrue(response.context['form'].errors)
