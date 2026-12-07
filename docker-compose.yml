@@ -10,6 +10,10 @@ services:
       DJANGO_CSRF_TRUSTED_ORIGINS: ${DJANGO_CSRF_TRUSTED_ORIGINS:?Set DJANGO_CSRF_TRUSTED_ORIGINS in Dokploy}
     expose:
       - "8000"
+    networks:
+      default:
+        aliases:
+          - weblab-lab9-gunicorn
     volumes:
       - database:/app/data
       - media:/app/media
@@ -26,6 +30,7 @@ services:
     depends_on:
       web:
         condition: service_healthy
+        restart: true
     expose:
       - "80"
     volumes:
